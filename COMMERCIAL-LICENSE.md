@@ -1,6 +1,6 @@
 # Licensing
 
-totalmod is dual-licensed. Copyright © 2026 sumanprime. All rights reserved except as granted below.
+totalmod is dual-licensed. Copyright © 2026 Suman Sarkar. All rights reserved except as granted below.
 
 The npm packages declare this as `(AGPL-3.0-only OR LicenseRef-totalmod-Commercial)`: you may use them under either license. `LicenseRef-totalmod-Commercial` means the commercial license described in section 2.
 
