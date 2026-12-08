@@ -1,5 +1,7 @@
 # totalmod
 
+[![CI](https://github.com/sumanprime/totalmod/actions/workflows/ci.yml/badge.svg)](https://github.com/sumanprime/totalmod/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/totalmod)](https://www.npmjs.com/package/totalmod) [![License: AGPL-3.0 or commercial](https://img.shields.io/badge/license-AGPL--3.0%20or%20commercial-blue)](#license)
+
 **Your users ask for a feature. An AI builds it. You merge.**
 
 ![A user requests a word counter, answers two questions, confirms a spec, tries it on a private mock-data preview, asks for a fix and approves it](docs/media/request-a-feature.gif)
@@ -14,7 +16,7 @@ totalmod is a loop kit for Next.js SaaS apps:
 4. The requester tries it on a private preview with **mock data** and asks for fixes.
 5. **You** merge. Only then does it run on real data, behind a flag that turns on for that user first.
 
-> Status: v0.2, early. **[Try the demo](https://demo.totalmod.dev)** · **[Install in 5 minutes](#quickstart-5-minutes)**
+> Status: v0.3, early. **[Try the demo](https://demo.totalmod.dev)** · **[Install in 5 minutes](#quickstart-5-minutes)**
 
 ## Try it in one command
 
@@ -24,9 +26,11 @@ npx totalmod demo
 
 It sets up a small notes app in `./totalmod-demo`, installs and builds it, and runs it on <http://localhost:3000>. No API key, GitHub repo or Vercel account: the interviewer's answers are scripted, GitHub is faked in-process, and the build is simulated. Sign in with any name, click **Request a feature**, and follow your request through the questions, the spec, your private preview on mock data (port 3001), a fix round and the merge. Every request becomes the same word-count feature. The first run takes a minute or two; data is kept in memory. Use `--port` to pick other ports, and `--dir` for another folder.
 
+Needs Node 24 or later (`node -v` to check).
+
 ## Quickstart (5 minutes)
 
-In a Next.js App Router app:
+In a Next.js App Router app, on Node 24 or later:
 
 ```bash
 npx totalmod init
@@ -125,6 +129,20 @@ The badge endpoint counts views, and nothing else.
 | [`action/`](action)                         | GitHub Actions: build (policy → Claude Code → path check) and release  |
 
 [AGENTS.md](AGENTS.md) has the contributor rules and commands.
+
+## FAQ
+
+**Why not let users open issues and point a coding agent at them?**
+You can, but then raw user text goes straight into the agent's prompt, the user can't check what gets built until you've merged it, and the feature reaches everyone at once. totalmod adds the pieces around the agent: an interviewer that turns the request into a spec the user confirms, a private preview on mock data, fix rounds, deterministic policy checks before and after the model, and a flag that turns the feature on for the requester first.
+
+**Why is telemetry on by default?**
+It's the only way to know whether the loop works for people who never open an issue. It's announced on first run, sends only the counts in the [Telemetry](#telemetry) table, and `DO_NOT_TRACK=1` or `telemetry: false` turns it off. The receiver is in this repo, so you can read exactly what's stored.
+
+**Do I have to open-source my app?**
+Only if you use the packages under the AGPL and run your app as a network service. The files `init` adds to your repo are MIT-0, and code the build agent writes for your users is yours. For a closed-source product there's a [commercial license](COMMERCIAL-LICENSE.md).
+
+**Why a CLA?**
+It lets the project offer the commercial license alongside the AGPL. You keep the copyright in your contribution; see [CLA.md](CLA.md).
 
 ## License
 

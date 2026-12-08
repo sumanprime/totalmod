@@ -10,6 +10,7 @@ Human-curated. Never auto-generate or rewrite this file.
 4. **Secrets never in agent context.** The agent job gets only `ANTHROPIC_API_KEY` and a scoped `GITHUB_TOKEN`. No production env vars in any preview or agent job.
 5. **Telemetry is opt-in or announced on first run**, anonymous, counts only, disabled by `DO_NOT_TRACK=1` or `telemetry: false`. Never send request text, code, prompts or file paths.
 6. **Scope discipline.** Keep each change to the issue or PR it belongs to. Raise anything else as its own issue.
+7. **`pull_request_target` workflows never run PR code.** The repo's Actions policy allows `pull_request_target` only so the CLA check can comment and record signatures on fork PRs. Those runs get a write token and the repo's secrets, so a workflow on that trigger must never check out the PR's head (`actions/checkout` with the PR ref or SHA), install, build, test or execute anything from it. Read PR data through the API only, and don't widen the workflow's `permissions:`. Anything that needs the PR's code runs on `pull_request`.
 
 ## Commands
 

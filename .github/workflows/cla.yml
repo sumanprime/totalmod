@@ -1,5 +1,8 @@
 name: cla
 
+# SECURITY: this workflow runs on pull_request_target, so it gets a write token and the repo's
+# secrets even for fork PRs. Never check out, install, build or run the PR's code here (no
+# actions/checkout of the PR ref or SHA), and don't widen `permissions:`. See AGENTS.md rule 7.
 # Asks first-time contributors to sign CLA.md (needed for dual licensing) and records signatures
 # in signatures/cla.json on the `cla-signatures` branch.
 on:
