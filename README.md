@@ -120,7 +120,7 @@ The badge endpoint counts views, and nothing else.
 
 | Package                                     | What                                                                   |
 | ------------------------------------------- | ---------------------------------------------------------------------- |
-| [`totalmod`](packages/cli)                  | CLI: `init`, `doctor`                                                  |
+| [`totalmod`](packages/cli)                  | CLI: `demo`, `init`, `doctor`                                          |
 | [`@totalmod/widget`](packages/widget)       | React "Request a feature" widget                                       |
 | [`@totalmod/server`](packages/server)       | Route handlers: interview, issues, webhooks, preview links, fix rounds |
 | [`@totalmod/flags`](packages/flags)         | `isRequestEnabled` on OpenFeature + flagd, and flags-file edits        |
