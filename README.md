@@ -153,4 +153,4 @@ totalmod is dual-licensed:
 
 Files that `npx totalmod init` adds to your repository are [MIT-0](templates/LICENSE): they're yours. Contributions need a signed [CLA](CLA.md); see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Copyright © 2026 sumanprime.
+Copyright © 2026 Suman Sarkar.
