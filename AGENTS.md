@@ -27,7 +27,7 @@ Requires Node 24+ and pnpm (`corepack enable`, version pinned in `package.json`)
 | e2e (demo, both modes)   | `pnpm test:e2e` (first time: `pnpm --filter @totalmod/demo-notes exec playwright install chromium`) |
 | Interviewer evals (paid) | `ANTHROPIC_API_KEY=... pnpm evals` (pass bar 14/15)                                                 |
 | Build npm packages       | `pnpm build`, then `pnpm pack:smoke` (installs the tarballs into a fresh project)                   |
-| Release notes            | `pnpm changeset` (publishing happens when the "Version packages" PR merges)                         |
+| Release notes            | `pnpm changeset` (merging "Version packages" publishes via npm Trusted Publishing; approve on npm)  |
 | README GIF               | `pnpm --filter @totalmod/demo-notes demo:gif`                                                       |
 
 All four of lint, typecheck and test must pass before a commit; CI runs the same.
