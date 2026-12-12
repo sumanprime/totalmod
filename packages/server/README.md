@@ -75,6 +75,6 @@ export const { GET, POST } = createTotalmodHandlers({
 
 ## Storage
 
-Implement `RequestStore` (`create`, `get`, `update`, `countSince`, `latestByUser`) against a `totalmod_requests` table in your database. `memoryRequestStore()` works for trying things out but loses requests on restart. `examples/demo-notes/lib/totalmod.ts` has a Drizzle version.
+Implement `RequestStore` (`create`, `get`, `update`, `countSince`, `latestByUser`) against a `totalmod_requests` table in your database. `memoryRequestStore()` works for trying things out but loses requests on restart. [`lib/totalmod.ts`](https://github.com/sumanprime/totalmod-examples/blob/main/examples/demo-notes/lib/totalmod.ts) in the demo-notes example has a Drizzle version.
 
 License: AGPL-3.0-only, or commercial ([details](https://github.com/sumanprime/totalmod/blob/main/COMMERCIAL-LICENSE.md)).

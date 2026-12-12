@@ -6,7 +6,7 @@
 
 ![A user requests a word counter, answers two questions, confirms a spec, tries it on a private mock-data preview, asks for a fix and approves it](docs/media/request-a-feature.gif)
 
-<sub>Recorded from [`examples/demo-notes`](examples/demo-notes). The Claude and GitHub calls are stubbed for the recording; the widget, server, preview link and mock-data preview are the real ones.</sub>
+<sub>Recorded from [demo-notes](https://github.com/sumanprime/totalmod-examples/tree/main/examples/demo-notes) in the totalmod-examples repo. The Claude and GitHub calls are stubbed for the recording; the widget, server, preview link and mock-data preview are the real ones.</sub>
 
 totalmod is a loop kit for Next.js SaaS apps:
 
@@ -53,11 +53,11 @@ Wrap new features in `await isRequestEnabled(user.id, reqId)` from `@totalmod/fl
 
 ## Try it without an API key
 
-The interviewer can run on [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), so you can try the request flow with a model you already have. Start your model server, then from a clone of this repo:
+The interviewer can run on [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), so you can try the request flow with a model you already have. Start your model server, then from a clone of [totalmod-examples](https://github.com/sumanprime/totalmod-examples):
 
 ```bash
 pnpm i
-TOTALMOD_LLM=ollama TOTALMOD_MODEL=qwen3.8 pnpm local:up
+TOTALMOD_LLM=ollama TOTALMOD_MODEL=qwen3.8 pnpm --filter @totalmod-examples/demo-notes local:up
 ```
 
 Use `TOTALMOD_LLM=lmstudio` for LM Studio, with its server started. `TOTALMOD_MODEL` is a name from `ollama list` or `lms ls`. If your server isn't on its default port, set `TOTALMOD_LLM_URL`, such as `http://localhost:11434/v1`. Then open <http://127.0.0.1:3200>, sign in and click **Request a feature**.

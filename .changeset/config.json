@@ -20,5 +20,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@totalmod/demo-notes", "@totalmod/action"]
+  "ignore": ["@totalmod/action"]
 }

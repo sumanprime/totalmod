@@ -57,27 +57,36 @@ interface Manifest {
 
 export class DemoError extends Error {}
 
-/**
- * In the repo: examples/demo-notes, copied with `copyDemoApp`. Published: the ready-to-install
- * copy the build put next to dist/.
- */
-function demoSource(): { path: string; ready: boolean } {
-  const repo = new URL("../../../examples/demo-notes/", import.meta.url);
-  if (existsSync(repo)) return { path: fileURLToPath(repo), ready: false };
-  const bundled = new URL("../demo/", import.meta.url);
-  if (existsSync(bundled)) return { path: fileURLToPath(bundled), ready: true };
-  throw new DemoError("The demo app is missing from this install of totalmod.");
+export interface DemoSource {
+  path: string;
+  /** The published package's copy is ready to install; a checkout still needs `copyDemoApp`. */
+  ready: boolean;
 }
 
 /**
- * The demo's package.json: the app's runtime dependencies, with workspace links pinned to this
- * release (all totalmod packages share one version), plus what Next needs to build TypeScript.
+ * Published: the ready-to-install copy the build put next to dist/. In a clone of this repo: the
+ * app from the totalmod-examples repo, fetched into .demo-source by `pnpm --filter totalmod
+ * fetch:demo`.
+ */
+function demoSource(): DemoSource {
+  const bundled = new URL("../demo/", import.meta.url);
+  if (existsSync(bundled)) return { path: fileURLToPath(bundled), ready: true };
+  const fetched = new URL("../.demo-source/examples/demo-notes/", import.meta.url);
+  if (existsSync(fetched)) return { path: fileURLToPath(fetched), ready: false };
+  throw new DemoError(
+    "The demo app is missing. In a clone of the totalmod repo, run `pnpm --filter totalmod fetch:demo` first.",
+  );
+}
+
+/**
+ * The demo's package.json: the app's runtime dependencies, with every totalmod package pinned to
+ * this release (they share one version), plus what Next needs to build TypeScript.
  */
 export function demoManifest(app: Manifest, root: Manifest, version: string) {
   const dependencies = Object.fromEntries(
     Object.entries(app.dependencies ?? {}).map(([name, range]) => [
       name,
-      range.startsWith("workspace:") ? version : range,
+      name.startsWith("@totalmod/") || range.startsWith("workspace:") ? version : range,
     ]),
   );
   const available = { ...root.devDependencies, ...app.devDependencies };
@@ -94,7 +103,10 @@ export function demoManifest(app: Manifest, root: Manifest, version: string) {
   };
 }
 
-/** Copies the demo app from `from` (the repo's examples/demo-notes) into `to`, ready to install. */
+/**
+ * Copies the demo app from `from` (examples/demo-notes in a checkout of totalmod-examples) into
+ * `to`, ready to install. The checkout's root package.json supplies the TypeScript build types.
+ */
 export async function copyDemoApp(from: string, to: string, version: string): Promise<void> {
   await mkdir(to, { recursive: true });
   for (const entry of await readdir(from)) {
@@ -108,7 +120,11 @@ export async function copyDemoApp(from: string, to: string, version: string): Pr
 }
 
 /** Puts the demo app in `dir`, unless a previous run already did. */
-export async function prepareDemo(dir: string, version: string): Promise<"created" | "reused"> {
+export async function prepareDemo(
+  dir: string,
+  version: string,
+  findSource: () => DemoSource = demoSource,
+): Promise<"created" | "reused"> {
   const manifestPath = join(dir, "package.json");
   if (existsSync(manifestPath)) {
     const { name } = JSON.parse(await readFile(manifestPath, "utf8")) as { name?: string };
@@ -122,7 +138,7 @@ export async function prepareDemo(dir: string, version: string): Promise<"create
   if (existsSync(dir) && (await readdir(dir)).length > 0) {
     throw new DemoError(`${dir} is not empty. Pass --dir <new folder>.`);
   }
-  const source = demoSource();
+  const source = findSource();
   if (source.ready) await cp(source.path, dir, { recursive: true });
   else await copyDemoApp(source.path, dir, version);
   return "created";

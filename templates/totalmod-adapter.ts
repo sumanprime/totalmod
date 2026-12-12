@@ -16,6 +16,6 @@ export async function getRequester(request: Request): Promise<Requester | null> 
 /**
  * Requests, including the user's own words, stay in your database. The memory store loses them
  * on restart: swap it for a table in your database by implementing RequestStore's four methods
- * (see examples/demo-notes/lib/totalmod.ts in the totalmod repo for a Drizzle version).
+ * (see examples/demo-notes/lib/totalmod.ts in the totalmod-examples repo for a Drizzle version).
  */
 export const store: RequestStore = memoryRequestStore();

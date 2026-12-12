@@ -35,4 +35,4 @@ The preview app needs a route at `/totalmod/preview` that:
 2. verifies `?token=` with `verifyPreviewToken(token, process.env.TOTALMOD_PREVIEW_SECRET)` from `@totalmod/core` (401 on `expired`, `bad-signature` or `malformed`),
 3. creates a mock user with the token's `plan` and `role` in the mock database, starts a session for it, and redirects into the app.
 
-`examples/demo-notes/app/totalmod/preview/route.ts` is a complete example.
+[`app/totalmod/preview/route.ts`](https://github.com/sumanprime/totalmod-examples/blob/main/examples/demo-notes/app/totalmod/preview/route.ts) in the demo-notes example is a complete example.
