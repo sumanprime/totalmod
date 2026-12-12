@@ -6,7 +6,9 @@ import { main } from "../src/cli.ts";
 import { copyDemoApp, DEMO_NAME, prepareDemo, serverEnvs } from "../src/demo.ts";
 import { fileTree } from "./helpers.ts";
 
-const demoNotes = join(import.meta.dirname, "../../../examples/demo-notes");
+// A stand-in for examples/demo-notes in a checkout of the totalmod-examples repo.
+const demoNotes = join(import.meta.dirname, "fixtures/demo-checkout/examples/demo-notes");
+const fixtureSource = () => ({ path: demoNotes, ready: false });
 const temp = () => mkdtemp(join(tmpdir(), "totalmod-demo-"));
 
 describe("copyDemoApp", () => {
@@ -26,6 +28,8 @@ describe("copyDemoApp", () => {
     const manifest = JSON.parse(await readFile(join(dir, "package.json"), "utf8"));
     expect(manifest.name).toBe(DEMO_NAME);
     expect(manifest.dependencies["@totalmod/server"]).toBe("9.9.9");
+    expect(manifest.dependencies["@totalmod/widget"]).toBe("9.9.9");
+    expect(manifest.dependencies.next).toBe("16.4.6");
     expect(JSON.stringify(manifest)).not.toContain("workspace:");
     expect(Object.keys(manifest.devDependencies).sort()).toEqual([
       "@types/node",
@@ -39,18 +43,20 @@ describe("copyDemoApp", () => {
 describe("prepareDemo", () => {
   it("creates the app once, then reuses it", async () => {
     const dir = join(await temp(), "totalmod-demo");
-    expect(await prepareDemo(dir, "9.9.9")).toBe("created");
-    expect(await prepareDemo(dir, "9.9.9")).toBe("reused");
+    expect(await prepareDemo(dir, "9.9.9", fixtureSource)).toBe("created");
+    expect(await prepareDemo(dir, "9.9.9", fixtureSource)).toBe("reused");
   });
 
   it("refuses a folder that holds something else", async () => {
     const other = await temp();
     await writeFile(join(other, "package.json"), '{"name":"my-app"}');
-    await expect(prepareDemo(other, "9.9.9")).rejects.toThrow("isn't a totalmod demo");
+    await expect(prepareDemo(other, "9.9.9", fixtureSource)).rejects.toThrow(
+      "isn't a totalmod demo",
+    );
 
     const busy = await temp();
     await mkdir(join(busy, "src"));
-    await expect(prepareDemo(busy, "9.9.9")).rejects.toThrow("is not empty");
+    await expect(prepareDemo(busy, "9.9.9", fixtureSource)).rejects.toThrow("is not empty");
   });
 });
 
