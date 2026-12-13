@@ -1,5 +1,14 @@
 # totalmod
 
+## 0.3.1
+
+### Patch Changes
+
+- [#22](https://github.com/sumanprime/totalmod/pull/22) [`382ee7a`](https://github.com/sumanprime/totalmod/commit/382ee7aa20e9f3a722c440b4fe081df99bed3ddf) Thanks [@sumanprime](https://github.com/sumanprime)! - `npx totalmod demo` now bundles the notes app from the totalmod-examples repo, at a pinned commit, instead of from this repo's `examples/demo-notes`.
+- Updated dependencies []:
+  - @totalmod/core@0.3.1
+  - @totalmod/telemetry@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,5 +1,13 @@
 # @totalmod/server
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @totalmod/core@0.3.1
+  - @totalmod/telemetry@0.3.1
+
 ## 0.3.0
 
 ### Patch Changes
