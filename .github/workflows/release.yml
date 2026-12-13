@@ -29,12 +29,29 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm pack:smoke
-      - uses: changesets/action@v1
+      # v2 reads the published packages from the Changesets CLI's CHANGESETS_OUTPUT file. v1 parsed
+      # "New tag:" lines from stdout, which @changesets/cli 3 no longer prints, so 0.3.0 published to
+      # npm without pushing a tag or creating a GitHub Release.
+      - id: changesets
+        uses: changesets/action@v2.1.2
         with:
-          version: pnpm changeset version
-          publish: pnpm release
-          title: "Version packages"
-          commit: "Version packages"
+          version-script: pnpm changeset version
+          publish-script: pnpm release
+          pr-title: "Version packages"
+          commit-message: "Version packages"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Keep the per-package tags (totalmod@x.y.z, @totalmod/core@x.y.z, ...) but not one Release
+          # per package: the six packages move together, so the next step makes one Release, v<version>.
+          push-git-tags: true
+          create-github-releases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
+      - name: GitHub Release
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./packages/cli/package.json').version")
+          node scripts/release-notes.ts "$version" > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
